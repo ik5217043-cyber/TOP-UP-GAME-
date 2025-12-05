@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Up Game - Neon Purple & Green</title>
+    <style>
+        :root {
+            --neon-purple: #9d00ff;
+            --neon-green: #00ff9d;
+            --dark-bg: #0a0a15;
+            --light-text: #ffffff;
+            --card-bg: rgba(20, 20, 40, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(157, 0, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(0, 255, 157, 0.1) 0%, transparent 20%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, var(--neon-purple), var(--neon-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(157, 0, 255, 0.5), 0 0 20px rgba(0, 255, 157, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-purple);
+            box-shadow: 0 10px 25px rgba(157, 0, 255, 0.3);
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--neon-green);
+            text-shadow: 0 0 5px rgba(0, 255, 157, 0.7);
+        }
+
+        .form-container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-purple);
+        }
+
+        .form-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--neon-purple);
+            text-shadow: 0 0 10px rgba(157, 0, 255, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--neon-green);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid var(--neon-purple);
+            background: rgba(30, 30, 60, 0.5);
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, var(--neon-purple), var(--neon-green));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(157, 0, 255, 0.5);
+        }
+
+        button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 25px rgba(0, 255, 157, 0.8);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 255, 157, 0.1);
+            border-radius: 15px;
+            border: 2px solid var(--neon-green);
+            margin-top: 20px;
+            color: var(--neon-green);
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-message i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .form-title { font-size: 1.5rem; }
+            .games-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ TOP UP GAME ⚡</h1>
+            <p class="subtitle">Diamond akan otomatis masuk ke ID kamu — langsung main!</p>
+        </header>
+
+        <div class="games-grid">
+            <div class="game-card" data-game="Free Fire">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.1Kw_KPa_6DNqGVoL2PPDFwHaHa?pid=Api&P=0&h=180" alt="Free Fire">
+                <h3>FREE FIRE</h3>
+            </div>
+            <div class="game-card" data-game="Mobile Legends">
+                <img src="https://en.esportsku.com/wp-content/uploads/2021/10/Untitled-479.jpg" alt="Mobile Legends">
+                <h3>MOBILE LEGENDS</h3>
+            </div>
+            <div class="game-card" data-game="Arena of Valor">
+                <img src="https://www.cssmayo.com/wp-content/uploads/2025/04/Arena-of-Valor.jpg" alt="Arena of Valor">
+                <h3>ARENA OF VALOR</h3>
+            </div>
+            <div class="game-card" data-game="PUBG Mobile">
+                <img src="https://www.pubgmobile.com/images/event/common/icon.png" alt="PUBG Mobile">
+                <h3>PUBG MOBILE</h3>
+            </div>
+            <div class="game-card" data-game="AFK Journey">
+                <img src="https://estnn.com/wp-content/uploads/2024/04/afk_journey_review.jpg" alt="AFK Journey">
+                <h3>AFK JOURNEY</h3>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <h2 class="form-title">💎 TOP UP DIAMOND</h2>
+            <div class="form-group">
+                <label for="game">Pilih Game:</label>
+                <select id="game" required>
+                    <option value="">-- Pilih Game --</option>
+                    <option value="Free Fire">Free Fire</option>
+                    <option value="Mobile Legends">Mobile Legends</option>
+                    <option value="Arena of Valor">Arena of Valor</option>
+                    <option value="PUBG Mobile">PUBG Mobile</option>
+                    <option value="AFK Journey">AFK Journey</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="playerId">ID Player (User ID / UID):</label>
+                <input type="text" id="playerId" placeholder="Contoh: 123456789" required>
+            </div>
+
+            <div class="form-group">
+                <label for="amount">Pilih Jumlah Diamond:</label>
+                <select id="amount" required>
+                    <option value="">-- Jumlah iamond --</option>
+                    <option value="100">Rp 10.000 → 100 Diamond</option>
+                    <option value="260">Rp 25.000 → 260 Diamond</option>
+                    <option value="530">Rp 50.000 → 530 Diamond</option>
+                    <option value="1100">Rp 100.000 → 1100 Diamond</option>
+                    <option value="2300">Rp 200.000 → 2300 Diamond</option>
+                </select>
+            </div>
+
+            <button id="topUpBtn">TOP UP SEKARANG</button>
+
+            <div class="success-message" id="successMessage">
+                <i>✅</i>
+                <strong>BERHASIL!</strong><br>
+                <span id="successText">100 Diamond telah masuk ke ID: <strong>123456789</strong></span><br>
+                Silakan buka game Anda — diamond sudah tersedia!
+            </div>
+        </div>
+
+        <footer>
+            © 2025 Top Up Game • Diamond otomatis akan langsung Masuk •
+        </footer>
+    </div>
+
+    <script>
+        // Mapping nilai dropdown langsung ke diamond
+        const diamondMap = {
+            "100": { nominal: "Rp 10.000", diamond: 100 },
+            "260": { nominal: "Rp 25.000", diamond: 260 },
+            "530": { nominal: "Rp 50.000", diamond: 530 },
+            "1100": { nominal: "Rp 100.000", diamond: 1100 },
+            "2300": { nominal: "Rp 200.000", diamond: 2300 }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const topUpBtn = document.getElementById('topUpBtn');
+            const successMessage = document.getElementById('successMessage');
+            const successText = document.getElementById('successText');
+            const playerIdInput = document.getElementById('playerId');
+            const gameSelect = document.getElementById('game');
+            const amountSelect = document.getElementById('amount');
+
+            topUpBtn.addEventListener('click', function() {
+                const playerId = playerIdInput.value.trim();
+                const game = gameSelect.value;
+                const amountKey = amountSelect.value;
+
+                if (!playerId || !game || !amountKey) {
+                    alert('⚠️ Harap isi semua kolom terlebih dahulu!');
+                    return;
+                }
+
+                const diamondInfo = diamondMap[amountKey];
+                if (!diamondInfo) return;
+
+                // Langsung tampilkan sukses — diamond SUDAH MASUK
+                successText.innerHTML = `${diamondInfo.diamond} Diamond telah masuk ke ID: <strong>${playerId}</strong>`;
+                successMessage.style.display = 'block';
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // Opsional: reset form setelah 6 detik
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 6000);
+            });
+
+            // Klik card → isi game
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const gameName = card.getAttribute('data-game');
+                    gameSelect.value = gameName;
+                    document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Up Game - Neon Purple & Green</title>
+    <style>
+        :root {
+            --neon-purple: #9d00ff;
+            --neon-green: #00ff9d;
+            --dark-bg: #0a0a15;
+            --light-text: #ffffff;
+            --card-bg: rgba(20, 20, 40, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(157, 0, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 70%, rgba(0, 255, 157, 0.1) 0%, transparent 20%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, var(--neon-purple), var(--neon-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(157, 0, 255, 0.5), 0 0 20px rgba(0, 255, 157, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-purple);
+            box-shadow: 0 10px 25px rgba(157, 0, 255, 0.3);
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--neon-green);
+            text-shadow: 0 0 5px rgba(0, 255, 157, 0.7);
+        }
+
+        .form-container {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-purple);
+        }
+
+        .form-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--neon-purple);
+            text-shadow: 0 0 10px rgba(157, 0, 255, 0.5);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--neon-green);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid var(--neon-purple);
+            background: rgba(30, 30, 60, 0.5);
+            color: white;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 157, 0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, var(--neon-purple), var(--neon-green));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(157, 0, 255, 0.5);
+        }
+
+        button:hover {
+            transform: scale(1.03);
+            box-shadow: 0 5px 25px rgba(0, 255, 157, 0.8);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 255, 157, 0.1);
+            border-radius: 15px;
+            border: 2px solid var(--neon-green);
+            margin-top: 20px;
+            color: var(--neon-green);
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 255, 157, 0.3);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-message i {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .form-title { font-size: 1.5rem; }
+            .games-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ TOP UP GAME ⚡</h1>
+            <p class="subtitle">Diamond akan otomatis masuk ke ID kamu — langsung main!</p>
+        </header>
+
+        <div class="games-grid">
+            <div class="game-card" data-game="Free Fire">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.1Kw_KPa_6DNqGVoL2PPDFwHaHa?pid=Api&P=0&h=180" alt="Free Fire">
+                <h3>FREE FIRE</h3>
+            </div>
+            <div class="game-card" data-game="Mobile Legends">
+                <img src="https://en.esportsku.com/wp-content/uploads/2021/10/Untitled-479.jpg" alt="Mobile Legends">
+                <h3>MOBILE LEGENDS</h3>
+            </div>
+            <div class="game-card" data-game="Arena of Valor">
+                <img src="https://www.cssmayo.com/wp-content/uploads/2025/04/Arena-of-Valor.jpg" alt="Arena of Valor">
+                <h3>ARENA OF VALOR</h3>
+            </div>
+            <div class="game-card" data-game="PUBG Mobile">
+                <img src="https://www.pubgmobile.com/images/event/common/icon.png" alt="PUBG Mobile">
+                <h3>PUBG MOBILE</h3>
+            </div>
+            <div class="game-card" data-game="AFK Journey">
+                <img src="https://estnn.com/wp-content/uploads/2024/04/afk_journey_review.jpg" alt="AFK Journey">
+                <h3>AFK JOURNEY</h3>
+            </div>
+        </div>
+
+        <div class="form-container">
+            <h2 class="form-title">💎 TOP UP DIAMOND</h2>
+            <div class="form-group">
+                <label for="game">Pilih Game:</label>
+                <select id="game" required>
+                    <option value="">-- Pilih Game --</option>
+                    <option value="Free Fire">Free Fire</option>
+                    <option value="Mobile Legends">Mobile Legends</option>
+                    <option value="Arena of Valor">Arena of Valor</option>
+                    <option value="PUBG Mobile">PUBG Mobile</option>
+                    <option value="AFK Journey">AFK Journey</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="playerId">ID Player (User ID / UID):</label>
+                <input type="text" id="playerId" placeholder="Contoh: 123456789" required>
+            </div>
+
+            <div class="form-group">
+                <label for="amount">Pilih Jumlah Diamond:</label>
+                <select id="amount" required>
+                    <option value="">-- JUMLAH Diamond --</option>
+                    <option value="100">Rp 10.000 → 100 Diamond</option>
+                    <option value="260">Rp 25.000 → 260 Diamond</option>
+                    <option value="530">Rp 50.000 → 530 Diamond</option>
+                    <option value="1100">Rp 100.000 → 1100 Diamond</option>
+                    <option value="2300">Rp 200.000 → 2300 Diamond</option>
+                </select>
+            </div>
+
+            <button id="topUpBtn">TOP UP SEKARANG</button>
+
+            <div class="success-message" id="successMessage">
+                <i>✅</i>
+                <strong>BERHASIL!</strong><br>
+                <span id="successText">100 Diamond telah masuk ke ID: <strong>123456789</strong></span><br>
+                Silakan buka game Anda — diamond sudah tersedia!
+            </div>
+        </div>
+
+        <footer>
+            © 2025 Top Up Game • Diamond akan otomatis Masuk •
+        </footer>
+    </div>
+
+    <script>
+        // Mapping nilai dropdown langsung ke diamond
+        const diamondMap = {
+            "100": { nominal: "Rp 10.000", diamond: 100 },
+            "260": { nominal: "Rp 25.000", diamond: 260 },
+            "530": { nominal: "Rp 50.000", diamond: 530 },
+            "1100": { nominal: "Rp 100.000", diamond: 1100 },
+            "2300": { nominal: "Rp 200.000", diamond: 2300 }
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const topUpBtn = document.getElementById('topUpBtn');
+            const successMessage = document.getElementById('successMessage');
+            const successText = document.getElementById('successText');
+            const playerIdInput = document.getElementById('playerId');
+            const gameSelect = document.getElementById('game');
+            const amountSelect = document.getElementById('amount');
+
+            topUpBtn.addEventListener('click', function() {
+                const playerId = playerIdInput.value.trim();
+                const game = gameSelect.value;
+                const amountKey = amountSelect.value;
+
+                if (!playerId || !game || !amountKey) {
+                    alert('⚠️ Harap isi semua kolom terlebih dahulu!');
+                    return;
+                }
+
+                const diamondInfo = diamondMap[amountKey];
+                if (!diamondInfo) return;
+
+                // Langsung tampilkan sukses — diamond SUDAH MASUK
+                successText.innerHTML = `${diamondInfo.diamond} Diamond telah masuk ke ID: <strong>${playerId}</strong>`;
+                successMessage.style.display = 'block';
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // Opsional: reset form setelah 6 detik
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 6000);
+            });
+
+            // Klik card → isi game
+            document.querySelectorAll('.game-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const gameName = card.getAttribute('data-game');
+                    gameSelect.value = gameName;
+                    document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
